@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>Pickleball Score Keeper</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#080f08;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:20px 14px 48px;font-family:'DM Sans',sans-serif;}
+  input:focus,select:focus{outline:none;}
+  input:focus{border-color:#7efa8a!important;}
+  ::placeholder{color:#3a4f3a;}
+  option:disabled{color:#3a5a3a;}
+  #app{width:100%;max-width:390px;display:flex;flex-direction:column;}
+  .eyebrow{font-size:11px;letter-spacing:4px;color:#4a7a4a;margin-bottom:4px;}
+  .hero{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:.9;color:#7efa8a;letter-spacing:2px;margin-bottom:20px;}
+  .divider{height:1px;background:linear-gradient(90deg,#2d4a2d,#1a2a1a);margin-bottom:20px;}
+  .label{font-size:10px;letter-spacing:3px;color:#4a7a4a;margin-bottom:10px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+  .input-wrap{display:flex;align-items:center;background:#0e1a0e;border:1px solid #1e3020;border-radius:10px;overflow:hidden;}
+  .input-tag{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#4a7a4a;padding:0 8px;letter-spacing:1px;}
+  .text-input{flex:1;background:transparent;border:none;color:#e8f8e8;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:13px 10px 13px 0;}
+  .select{width:100%;background:#0e1a0e;border:1px solid #1a2a1a;border-radius:8px;color:#e8f8e8;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:10px;appearance:none;cursor:pointer;}
+  .pairing-block{background:#0a140a;border:1px solid #1a2a1a;border-radius:12px;padding:14px 16px;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;}
+  .pairing-row{display:flex;align-items:center;gap:10px;}
+  .game-tag{font-family:'Bebas Neue',sans-serif;font-size:14px;color:#4a7a4a;letter-spacing:1px;min-width:22px;}
+  .pairing-text{font-size:13px;color:#7a9a7a;}
+  .vs{color:#3a5a3a;}
+  .btn{background:#7efa8a;color:#050f05;border:none;border-radius:12px;padding:17px 0;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;cursor:pointer;width:100%;}
+  .btn-off{background:#1a2a1a;color:#3a5a3a;cursor:default;}
+  .ghost{background:none;border:none;color:#3a5a3a;font-size:13px;cursor:pointer;margin-top:12px;text-align:center;width:100%;padding:4px 0;}
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+  .dots{display:flex;gap:7px;}
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .score-area{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .team-score{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .team-label{font-size:13px;color:#5a8a5a;font-weight:600;text-align:center;min-height:20px;}
+  .big-input{width:100%;background:#0e1a0e;border:2px solid #1e3020;border-radius:14px;color:#e8f8e8;font-family:'Bebas Neue',sans-serif;font-size:64px;text-align:center;padding:10px 0 6px;letter-spacing:2px;}
+  .score-sep{display:flex;flex-direction:column;align-items:center;padding-top:36px;}
+  .dash{font-family:'Bebas Neue',sans-serif;font-size:40px;color:#2a4a2a;}
+  .prev-scores{background:#0a140a;border:1px solid #1a2a1a;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .prev-row{display:flex;align-items:center;gap:10px;}
+  .prev-game{font-family:'Bebas Neue',sans-serif;font-size:13px;color:#4a7a4a;min-width:22px;letter-spacing:1px;}
+  .prev-detail{font-size:12px;color:#5a7a5a;}
+  .podium{display:flex;flex-direction:column;gap:8px;margin:16px 0 20px;}
+  .podium-row{display:flex;align-items:center;gap:12px;border:1px solid;border-radius:12px;padding:12px 14px;}
+  .rank-medal{font-size:26px;}
+  .rank-info{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .rank-name{font-size:16px;font-weight:600;color:#e8f8e8;}
+  .rank-tag{font-size:10px;letter-spacing:3px;color:#4a7a4a;}
+  .rank-pts{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;}
+  .teams-wrap{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px;}
+  .team-col{flex:1;display:flex;flex-direction:column;gap:8px;}
+  .vs-mid{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#2a4a2a;padding:0 4px;margin-top:22px;}
+  .hl{color:#e8f8e8;font-weight:700;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const TOTAL = 3;
+let state = {
+  phase: 'setup',
+  players: ['','','',''],
+  games: [],
+  pairing: {team1:[null,null],team2:[null,null]},
+  score: {s1:'',s2:''}
+};
+
+function pName(idx){ return idx!==null?(state.players[idx]?.split(' ')[0]||'P'+(idx+1)):'—'; }
+
+function pairingComplete(p){
+  return p.team1.every(x=>x!==null)&&p.team2.every(x=>x!==null)&&new Set([...p.team1,...p.team2]).size===4;
+}
+
+function getTotals(){
+  const t=[0,0,0,0];
+  state.games.forEach(g=>{
+    const p1=parseInt(g.s1)||0, p2=parseInt(g.s2)||0;
+    g.pairing.team1.forEach(p=>{if(p!==null)t[p]+=p1;});
+    g.pairing.team2.forEach(p=>{if(p!==null)t[p]+=p2;});
+  });
+  return state.players.map((n,i)=>({name:n,pts:t[i]})).sort((a,b)=>b.pts-a.pts);
+}
+
+function dotsHTML(){
+  return state.games.map((_,i)=>`<div class="dot" style="background:${i<state.games.length?'#2d7a3a':'#1e2e1e'}"></div>`).join('')+
+    (state.games.length<TOTAL?`<div class="dot" style="background:#7efa8a"></div>`:'')+
+    Array.from({length:Math.max(0,TOTAL-state.games.length-1)}).map(()=>`<div class="dot" style="background:#1e2e1e"></div>`).join('');
+}
+
+function prevGamesHTML(){
+  if(!state.games.length) return '';
+  const rows = state.games.map((g,i)=>{
+    const a=g.pairing.team1.map(x=>pName(x)).join('+');
+    const b=g.pairing.team2.map(x=>pName(x)).join('+');
+    return `<div class="prev-row"><span class="prev-game">G${i+1}</span><span class="prev-detail">${a} <b class="hl">${g.s1}</b> – <b class="hl">${g.s2}</b> ${b}</span></div>`;
+  }).join('');
+  return `<div class="prev-scores">${rows}</div>`;
+}
+
+function slotSelectHTML(team, slot){
+  const pidx = state.pairing[team][slot];
+  const used = new Set([...state.pairing.team1,...state.pairing.team2].filter(x=>x!==null));
+  const opts = state.players.map((p,i)=>{
+    const dis = used.has(i)&&i!==pidx ? 'disabled' : '';
+    return `<option value="${i}" ${pidx===i?'selected':''} ${dis}>${p.split(' ')[0]||'P'+(i+1)}</option>`;
+  }).join('');
+  const filled = pidx!==null;
+  return `<select class="select" style="color:${filled?'#e8f8e8':'#3a5a3a'};border-color:${filled?'#2d5a2d':'#1a2a1a'}" data-team="${team}" data-slot="${slot}" onchange="assignSlot(this)">
+    <option value="">Pick player</option>${opts}</select>`;
+}
+
+function render(){
+  const app = document.getElementById('app');
+  const gn = state.games.length+1;
+
+  if(state.phase==='setup'){
+    const inputs = state.players.map((p,i)=>`
+      <div class="input-wrap">
+        <span class="input-tag">P${i+1}</span>
+        <input class="text-input" placeholder="Player ${i+1}" maxlength="12" value="${p}" oninput="upPlayer(${i},this.value)"/>
+      </div>`).join('');
+    const canStart = state.players.every(p=>p.trim());
+    app.innerHTML=`
+      <p class="eyebrow">PICKLEBALL</p>
+      <h1 class="hero">SCORE<br/>KEEPER</h1>
+      <div class="divider"></div>
+      <p class="label">PLAYERS</p>
+      <div class="grid2">${inputs}</div>
+      <button class="btn ${canStart?'':'btn-off'}" onclick="startGame()">BEGIN →</button>`;
+  }
+
+  else if(state.phase==='pickTeams'){
+    const canLock = pairingComplete(state.pairing);
+    const prev = state.games.length?`<div class="pairing-block">${state.games.map((g,i)=>{
+      const a=g.pairing.team1.map(x=>pName(x)).join('+');
+      const b=g.pairing.team2.map(x=>pName(x)).join('+');
+      return `<div class="pairing-row"><span class="game-tag">G${i+1}</span><span class="pairing-text">${a} <span class="hl">${g.s1}</span><span class="vs"> – </span><span class="hl">${g.s2}</span> ${b}</span></div>`;
+    }).join('')}</div>`:'';
+    app.innerHTML=`
+      <div class="top-row"><p class="eyebrow">GAME ${gn} OF ${TOTAL} — PICK TEAMS</p><div class="dots">${dotsHTML()}</div></div>
+      <div class="pairing-block" style="margin-bottom:24px">
+        <div class="teams-wrap">
+          <div class="team-col">
+            <p class="label" style="margin-bottom:2px">TEAM 1</p>
+            ${slotSelectHTML('team1',0)}
+            ${slotSelectHTML('team1',1)}
+          </div>
+          <span class="vs-mid">VS</span>
+          <div class="team-col">
+            <p class="label" style="margin-bottom:2px">TEAM 2</p>
+            ${slotSelectHTML('team2',0)}
+            ${slotSelectHTML('team2',1)}
+          </div>
+        </div>
+      </div>
+      ${prev}
+      <button class="btn ${canLock?'':'btn-off'}" onclick="lockTeams()">LOCK IN TEAMS →</button>
+      <button class="ghost" onclick="reset()">↩ restart</button>`;
+  }
+
+  else if(state.phase==='scoring'){
+    const t1 = state.pairing.team1.map(i=>pName(i)).join(' + ');
+    const t2 = state.pairing.team2.map(i=>pName(i)).join(' + ');
+    const canNext = state.score.s1!==''&&state.score.s2!=='';
+    const btnLabel = gn<TOTAL ? 'NEXT GAME →' : 'RESULTS 🏆';
+    app.innerHTML=`
+      <div class="top-row"><p class="eyebrow">GAME ${gn} OF ${TOTAL} — ENTER SCORE</p><div class="dots">${dotsHTML()}</div></div>
+      <div class="score-area">
+        <div class="team-score">
+          <p class="team-label">${t1}</p>
+          <input class="big-input" inputmode="numeric" placeholder="0" maxlength="3" value="${state.score.s1}" oninput="upScore('s1',this.value)" autofocus/>
+        </div>
+        <div class="score-sep"><span class="dash">—</span></div>
+        <div class="team-score">
+          <p class="team-label">${t2}</p>
+          <input class="big-input" inputmode="numeric" placeholder="0" maxlength="3" value="${state.score.s2}" oninput="upScore('s2',this.value)"/>
+        </div>
+      </div>
+      ${prevGamesHTML()}
+      <button class="btn ${canNext?'':'btn-off'}" style="margin-top:28px" onclick="submitScore()">${btnLabel}</button>
+      <button class="ghost" onclick="reset()">↩ restart</button>`;
+  }
+
+  else {
+    const ranked = getTotals();
+    const medals=["🥇","🥈","🥉","💀"], tags=["WINNER","2ND PLACE","3RD PLACE","LOSER"];
+    const podium = ranked.map((r,rank)=>{
+      const bc=rank===0?'#f5c518':rank===3?'#2a2a2a':'#1e2e1e';
+      const bg=rank===0?'#151200':rank===3?'#111':'#0e1a0e';
+      const pc=rank===0?'#f5c518':rank===3?'#555':'#7efa8a';
+      return `<div class="podium-row" style="border-color:${bc};background:${bg}">
+        <span class="rank-medal">${medals[rank]}</span>
+        <div class="rank-info"><span class="rank-name">${r.name}</span><span class="rank-tag">${tags[rank]}</span></div>
+        <span class="rank-pts" style="color:${pc}">${r.pts}</span>
+      </div>`;
+    }).join('');
+    const gameRows = state.games.map((g,i)=>{
+      const a=g.pairing.team1.map(x=>pName(x)).join('+');
+      const b=g.pairing.team2.map(x=>pName(x)).join('+');
+      return `<div class="pairing-row"><span class="game-tag">G${i+1}</span><span class="pairing-text">${a} <span class="hl">${g.s1}</span><span class="vs"> – </span><span class="hl">${g.s2}</span> ${b}</span></div>`;
+    }).join('');
+    app.innerHTML=`
+      <p class="eyebrow">FINAL</p>
+      <h1 class="hero">RESULTS</h1>
+      <div class="divider"></div>
+      <div class="podium">${podium}</div>
+      <div class="pairing-block"><p class="label">GAME SCORES</p>${gameRows}</div>
+      <button class="btn" onclick="reset()">PLAY AGAIN</button>`;
+  }
+}
+
+function upPlayer(i,v){ state.players[i]=v; render(); }
+function startGame(){ if(state.players.every(p=>p.trim())){ state.phase='pickTeams'; render(); } }
+function assignSlot(el){
+  const team=el.dataset.team, slot=parseInt(el.dataset.slot);
+  const val = el.value===''?null:parseInt(el.value);
+  state.pairing[team][slot]=val;
+  render();
+}
+function lockTeams(){ if(pairingComplete(state.pairing)){ state.phase='scoring'; render(); } }
+function upScore(f,v){ state.score[f]=v.replace(/\D/,''); render(); }
+function submitScore(){
+  if(state.score.s1===''||state.score.s2==='') return;
+  state.games.push({pairing:JSON.parse(JSON.stringify(state.pairing)),...state.score});
+  if(state.games.length>=TOTAL){ state.phase='results'; }
+  else { state.pairing={team1:[null,null],team2:[null,null]}; state.score={s1:'',s2:''}; state.phase='pickTeams'; }
+  render();
+}
+function reset(){
+  state={phase:'setup',players:['','','',''],games:[],pairing:{team1:[null,null],team2:[null,null]},score:{s1:'',s2:''}};
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
